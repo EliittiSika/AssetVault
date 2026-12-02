@@ -1,151 +1,102 @@
-# Asset Vault
+﻿1. Dashboard / KojelautaThe Dashboard gives a centralized overview of your indexed library, security posture, cached image previews, and background task history.   Folder Indexing & Progress (Scan Folder)Starts scanning a folder and indexes files into the database (vault.db)Shows live status (Idle or active scan progress) and progress bar updates at the top   Background & Maintenance ControlsRun Background Duplicates: triggers an asynchronous duplicate scan in the backgroundBackup Now: creates a backup snapshot of the database/vault dataRefresh History: reloads the recent run logSummary MetricsFirst row: counts for Images (994), Documents (31), Scripts (62), and Projects (5)Second row: Security score (75 / 100 · Review), Protected items/folders count, Duplicates count (13), and total Indexed files (11276)Cached Image Previews & Recent RunsCached Image Previews (cache/thumbnails): quick visual strip of generated thumbnail previewsRecent Duplicate & Background Runs (vault.db): timestamped log showing group count, removable items, reclaimable space, duration, and statusSuomeksi (tiivistelmä):
 
-**Asset Vault** is a local-first Python and CustomTkinter desktop application for indexing, organizing, cleaning, protecting, and encrypting files, projects, scripts, images, and secrets — complete with bilingual UI support (`en` / `fi`), duplicate detection, automated sensitive-file classification, and a multi-provider AI Hub.
+![1. Dashboard](docs%2F1.%20Dashboard.png)
+Kojelauta kokoaa yhteen indeksoitujen tiedostojen määrät, tietoturvapisteet, välimuistissa olevat esikatselukuvat sekä tausta- ja duplikaattiajojen lokin. Yläpalkista voit skannata kansioita, ajaa duplikaattihaun taustalla, ottaa varmuuskopion ja päivittää ajohistorian. 
 
-> **Yhteenveto (suomeksi):** Asset Vault on paikallinen Python- ja CustomTkinter-työpöytäsovellus tiedostojen, projektien, kuvien, skriptien, kaksoiskappaleiden, salattujen kansioiden, avainten ja AI-työnkulkujen hallintaan. Käyttöliittymä tukee suomea ja englantia, ja arkaluonteinen data pysyy oletuksena paikallisesti omalla koneella (`vault.db`, `data/` ja salattujen holvien tallennuskansiot).
+2. Projects / Projektit
 
----
+![2. Projects](docs%2F2.%20Projects.png)
+The Projects view lets you group folders into tracked projects, inspect file breakdowns, and clean up generated or backup/derived files.
 
-## Key Features
+Adding & Managing Projects (+ Add Project, Inspect, Remove)
 
-* **File & Asset Indexing:** Scan folders into a local SQLite database (`vault.db`) with cached image thumbnails and category filtering.
-* **Project & Master Workflows:** Track project folders, inspect derived/build files, batch-clean unwanted derivatives, and export resized or format-converted copies from a Master library without altering originals.
-* **Duplicate Detection & Cleanup:** Find exact duplicates via size + SHA-256 hashing, select retention strategies (*Oldest*, *Newest*, *Shortest path*), move kept originals to a Master folder, and recycle or delete copies.
-* **Sensitive File Protection & Vaults:** Classify sensitive extensions, filenames, and text patterns; protect files into an encrypted vault (with optional Desktop Auto-Watcher and preview/restore/delete); manage named AES project vaults; and store API keys, recovery codes, and passwords in an encrypted Key Vault with auto-clearing clipboard support.
-* **Bulk Mover & Security Center:** Plan disk space and move multiple folders/files (with optional `.lnk` shortcut updates) and review a local security score, findings, and tag coverage.
-* **AI Hub & Bilingual UI:** Connect to Gemini, OpenAI, Claude, GitHub Models, or local Ollama, and switch seamlessly between English and Finnish in Settings.
+Register a project folder and view summary stats such as total files, images, scripts, texts, and derivatives
 
----
+Click Inspect to analyze the selected project and list its detected derived files, or Remove to unregister the project entry
 
-## Tech Stack
+Derived Files Cleanup (Derivatives Only, Select All, Clean, Clean Selected)
 
-* **Language & UI:** Python 3, CustomTkinter
-* **Storage & Media:** SQLite (`vault.db`), Pillow (`PIL`)
-* **Localization & Automation:** JSON translation dictionaries (`language/en.json`, `language/fi.json`), background tasks & desktop watcher
+Shows detected derived/export/backup artifacts inside the inspected project (such as backup JSON files or export outputs) with file sizes and paths
 
----
+Select individual items, toggle Select All, or clean a single item with Clean or batch-clean selected items with Clean Selected
 
-## Installation & Running
+Suomeksi (tiivistelmä):Projektit-näkymässä voit hallita seurattavia projektikansioita (+ Lisää projekti / Poista), tarkastella projektien tiedosto- ja lajijakaumaa (Tarkastele) sekä siivota johdettuja tiedostoja ja varmuuskopioita joko yksitellen tai valituittain.
 
-1. Clone the repository and enter the project directory:
+3. Workspace / Työtila (Master -> Project)The Workspace view lets you manage a central Master folder, browse or import source files, and export copies (with optional image conversion/resizing) into a selected target project.Master Folder & Project ControlsRescan Master, Import to Master, and Set Master Folder manage the central master source pool and show the active master path (e.g., P:/Master)Choose the Target Project, create a new one (+ New Project), or lock/unlock project selection (Lock Project)Master File Search, Filter & SelectionFilter master files by search term or category dropdown (all, etc.) and select a file from the listSelected Master File & Export OptionsDisplays file metadata (name, size, type) and a preview areaConfigure output Format (WEBP, etc.), Size preset (Original, etc.), custom Width x Height, Keep aspect ratio, Quality (JPG/WEBP), Project subfolder, and Output filenameClick Export Copy to Project to copy/export into the target project and view Recent Exports in This Project   Suomeksi (tiivistelmä):
 
-       git clone <your-repo-url>
-       cd asset-vault
+![3. Workspace](docs%2F3.%20Workspace.png)
+Työtila-näkymässä hallitset keskitettyä Master-lähdekansiota, suodatat ja valitset tiedostoja sekä viet niistä kopioita valittuun kohdeprojektiin. Oikealla puolella voit säätää vientiasetukset (kuten muodon, koon, laadun ja kohdealikansion) sekä seurata projektin viimeisimpiä vientejä. 
 
-2. Create and activate a virtual environment:
+4. Photo Album / Valokuva-albumiThe Photo Album view lets you browse indexed image assets (including .ico icons, PNGs, JPEGs, and other supported image formats), filter and search them, and inspect previews with file metadata.Header & Refresh (Refresh)Shows the total number of indexed images (e.g., 994 images) and reloads the image list from the database/cacheSearch, Category Filter & PaginationFilter images by filename/search text and category dropdown (ALL, etc.)Displays result count and paginated status (Showing 50 of 994 matching (994 total)) to keep scrolling responsiveImage List & Preview & DetailsLeft pane lists each image with a small thumbnail, filename, file size, and folder pathRight pane shows a larger preview under Preview & Details along with metadata (Name, Extension, Size, Folder, and Path)   Suomeksi (tiivistelmä):
 
-       python -m venv .venv
-       # Windows (PowerShell)
-       .venv\Scripts\Activate.ps1
-       # Linux / macOS
-       source .venv/bin/activate
+![4. Photo album](docs%2F4.%20Photo%20album.png)
+Valokuva-albumi-näkymässä voit selata ja suodattaa indeksoituja kuvatiedostoja (mukaan lukien kuvakkeet ja valokuvat) sekä tarkastella niistä esikatselun ja perustiedot oikealla puolella. Lista käyttää sivutusta, jotta isompikin kuvamäärä pysyy sujuvana.
 
-3. Install dependencies:
+5. Script Library / SkriptikirjastoThe Script Library view lets you search, filter by file extension, preview code, and inspect metadata for indexed script files (such as .sh, .py, .ps1, or batch scripts).Header & Refresh (Refresh)Shows the total number of indexed scripts (e.g., 62 scripts) and reloads the listSearch, Extension Filter & Match CountSearch scripts by name or path (press Enter) and filter by file extension dropdown (e.g., .sh) using FilterShows how many scripts matched out of the total indexed scriptsScript List & Code Preview & DetailsLeft pane lists matching scriptsRight pane displays Code Preview & Details with the script's content and metadata (Name, Extension, Size, Folder, and Path)   Suomeksi (tiivistelmä):
 
-       pip install -r requirements.txt
+![5. Script library](docs%2F5.%20Script%20library.png)
+Skriptikirjasto-näkymässä voit hakea ja suodattaa indeksoituja skriptitiedostoja tiedostopäätteen mukaan sekä esikatsella skriptien sisällön ja sijaintitiedot oikealla puolella. 
 
-   *(Ensure `customtkinter` and `pillow` are installed; install `send2trash` if you want Recycle Bin support in Duplicates and Cleanup.)*
+6. Assets / ResurssitThe Assets view provides a searchable, filterable index across all tracked files in your library, along with quick text/content previews for supported files.Header & Filter Controls (Category, Search, Filter)Shows the count of matching indexed files (e.g., 11276 matching files)Filter by Category dropdown (All, etc.) and search by filename or path using Search + FilterIndexed File List & Quick Preview (Preview)Displays each file's short category tag, type/extension, file size, and full pathClick Preview on a file to inspect its Indexed Content in the bottom viewer pane   Suomeksi (tiivistelmä):
 
-4. Run the application:
+![6. Assets](docs%2F6.%20Assets.png)
+Resurssit-näkymässä selaat ja haet kaikkia indeksoituja tiedostoja kategorian ja hakusanan mukaan sekä tarkastelet tiedostojen indeksoitua sisältöä alaosan esikatseluruudussa.   
 
-       python main.py
+7. Duplicates / KaksoiskappaleetThe Duplicates view scans indexed files to detect duplicate groups, lets you choose which copy to keep, and safely removes extra copies (with optional Recycle Bin routing and Master-folder consolidation).   Scan & Cleanup Actions (Find Duplicates, Delete Duplicates (Keep Originals))Starts a duplicate scan across indexed files with live status and progress bar feedbackRemoves non-original copies according to your retention rule once duplicates are found   Retention & Trash OptionsKeep Original: choose which copy is preserved (e.g., Oldest)Move to Recycle Bin (when send2trash is installed): routes deleted duplicates to the OS Recycle Bin instead of permanent deletion   Master Consolidation (Move kept original to Master folder (if not already))Optionally consolidates the preserved original into a selected Target Master folder (such as P:\Master), with quick controls to add a new master (+ Add Master) or manage masters (Masters...)Suomeksi (tiivistelmä):
 
----
+![7. Duplicates](docs%2F7.%20Duplicates.png)
+Kaksoiskappaleet-näkymässä etsit duplikaattiryhmät indeksoiduista tiedostoista, valitset säilytettävän alkuperäisen (esim. vanhimman) ja poistat ylimääräiset kopiot halutessasi roskakorin kautta. Voit myös siirtää säilytettävän kappaleen keskitettyyn Master-kansioon.  
 
-## Privacy & Local Storage Notes
+8. Cleanup & Tags / Siivous & TunnisteetThe Cleanup & Tags view scans a chosen folder (optionally including subfolders) to automatically classify and tag clutter candidates such as WhatsApp media, Screenshots, and PDF files for batch protection or cleanup.   Folder Selection & Scanning (Subfolders, Select Folder, Scan)Choose a target folder (such as C:\ or Downloads), toggle recursive scanning via Subfolders, and start a background scan with ScanCategory Filtering & Quick SelectionFilter results using the segmented bar (All, WhatsApp, Screenshot, PDF)Batch-select items with Select WhatsApp or Select Screenshots, or reset checkboxes with Clear SelectionClassified File List & Bottom ActionsEach row shows a checkbox, color-coded category badge, filename, and file sizeThe bottom bar displays the selected file count and total size alongside Protect to Vault and Move Selected to Recycle Bin   Suomeksi (tiivistelmä):
 
-* Local runtime data (`data/`, `vault.db`, cached thumbnails, encrypted vault storage, and `data/settings.json`) is intended to stay local and should be excluded from version control via `.gitignore`.
-* Always sanitize personal emails, usernames, private domains, and API keys before sharing screenshots or logs publicly.
+![8. Cleanup & Tags](docs%2F8.%20Cleanup%20%26%20Tags.png)
+Siivous & Tunnisteet-näkymässä skannaat valitun kansion (halutessasi myös alikansioineen) ja tunnistat automaattisesti esimerkiksi WhatsApp-tiedostot, kuvakaappaukset ja PDF:t. Voit suodattaa tuloksia, tehdä pikavalintoja ja siirtää valitut tiedostot joko holviin tai roskakoriin.  
 
----
+9. Protected Folders / Suojatut kansiotThe Protected Folders view lets you designate important folders as protected so they receive extra safeguards during scans, cleanups, or vault operations.Adding & Listing Protected Folders (+ Add Folder)Click + Add Folder to open the folder selection dialog (Select Folder to Protect) and choose a directory to safeguardDisplays an empty state (No protected folders yet.) when no folders are configured, or lists protected directories once added   Suomeksi (tiivistelmä):
 
-## Application Walkthrough (All 16 Views)
+![9. Protected folders](docs%2F9.%20Protected%20folders.png)
+Suojatut kansiot-näkymässä lisäät tärkeät kansiot (+ Lisää kansio) suojattujen listalle, jotta ne huomioidaan suojattuna kokonaisuutena skannauksissa ja siivoustoiminnoissa.
 
-### 1. Dashboard
-![Dashboard](docs/1.%20Dashboard.png)
+10. Encrypted Vault / Salattu holvi (Encrypted Folder (AES))The Encrypted Vault view lets you manage AES-encrypted vaults, lock/unlock vault sessions, encrypt files or folders, and decrypt stored items back to disk.Vault Selection & Session ControlsChoose the Active Vault (such as yhet80s_fi) or create a new project vault (+ New Project Vault)Enter the Vault Password and click Unlock / Init to unlock or initialize the vault, or Lock to lock the sessionEncrypting Files & FoldersPaste or enter a Direct Path and click Encrypt Path, or use + Encrypt File and + Encrypt FolderOptionally toggle Delete originals before encryptingDecrypting & Vault Contents ListEnter an item index in # and click Decrypt #, or use Decrypt Latest... and Decrypt All...Displays numbered entries in the vault with original/encrypted paths and byte sizes   Suomeksi (tiivistelmä):
 
-Central overview of indexed counts, security status summary (*Protected*, *Review*, *Attention*), cached image previews (`cache/thumbnails`), recent duplicate/background runs (`vault.db`), and quick actions (*Scan Folder*, *Run Background Duplicates*, *Backup Now*).
+![10. Encrypted Vault](docs%2F10.%20Encrypted%20Vault.png)
+Salattu holvi-näkymässä hallitset AES-salattuja holveja (+ Uusi projektiholvi), avaat ja lukitset holvin pääsalasanalla sekä salaat tai purat tiedostoja ja kansioita halutessasi alkuperäiset poistaen. 
 
-### 2. Projects
-![Projects](docs/2.%20Projects.png)
+11. Vault Explorer / HolviselainThe Vault Explorer view lets you manage files protected inside the vault (such as sensitive keys, credentials, and config files), scan the desktop for sensitive items, toggle automatic monitoring, and preview, restore, or delete stored entries.Top ControlsRemove Original: optionally deletes the source file when adding/protecting itemsAuto-Watcher: toggle automatic background watching for sensitive filesScan Desktop: scans the desktop for sensitive files to protectAdd File: manually adds a file into the vaultReset Vault & Lock Vault: resets the vault contents or locks the active vault sessionProtected Entries & Per-Item Actions (Preview, Restore, Delete)Lists stored entries with filename, size, detection reason/rule match, and timestampUse Preview to inspect content, Restore to recover a file back to disk, or Delete to remove an entry from the vault   Suomeksi (tiivistelmä):
 
-Manage tracked project folders, view file/image/script/text/derivative statistics, inspect all indexed files or *Derivatives Only*, and clean selected or individual derived files while respecting Protected Folders.
+![11. Vault explorer](docs%2F11.%20Vault%20explorer.png)
+Holviselain-näkymässä selaat ja hallitset holviin suojattuja tiedostoja (kuten avaimia, tunnuksia ja asetustiedostoja), skannaat työpöydän arkaluontoisten tiedostojen varalta ja käytät Auto-Watcher-valintaa. Jokaiselle merkinnälle löytyy toiminnot Esikatselu, Palauta ja Poista, ja yläpalkista voit lukita tai nollata holvin.
 
-### 3. Workspace (Master -> Project)
-![Workspace](docs/3.%20Workspace.png)
+12. Key Vault / AvainholviThe Key Vault view stores encrypted secrets such as API keys, tokens, recovery/backup codes, and account credentials in an unlocked vault session.   Session & Entry Controls (+ Add Entry, Lock Vault)Shows vault lock state (Unlocked / Locked) at the topAdd new secrets via + Add Entry or lock the vault with Lock VaultSearch & Category FilterFilter entries by search query or category dropdown (All, API Keys, Backup Codes, etc.)Secret Entries & Per-Item Actions (Copy, Show, Edit, Delete)Displays category tags, title, optional URL/username metadata, and masked secret preview (including multi-line indicators such as (10 lines))Use Copy to copy a secret to the clipboard, Show to reveal/hide it, Edit to update fields, or Delete to remove an entry   Suomeksi (tiivistelmä):
 
-Browse original files from a configured *Master* folder (or import new files into it), inspect dimensions and metadata, create or lock/unlock projects, and export resized or format-converted copies (`JPG` / `WEBP`) into a target project without touching Master originals.
+![12. Key Vault](docs%2F12.%20Key%20Vault.png)
+Avainholvi-näkymässä säilytät salattuna esimerkiksi API-avaimet, tokenit, varmuuskoodit ja tunnukset. Voit lisätä merkintöjä (+ Lisää merkintä), suodattaa niitä kategorian tai haun mukaan, kopioida salaisuuksia leikepöydälle (Kopioi), näyttää/piilottaa ne (Näytä), muokata (Muokkaa) tai poistaa (Poista) sekä lukita holvin (Lukitse holvi)
 
-### 4. Photo Album
-![Photo Album](docs/4.%20Photo%20album.png)
+13. Bulk Mover / Massasiirto (Bulk Mover (Multi-Folder / App))The Bulk Mover view lets you plan and execute batch moves of multiple folders or files into a target destination while checking available disk space and optionally updating .lnk shortcuts.   Destination & Execution ControlsSet or browse the Destination folder (e.g., P:/Master) and view summary status at top right (Planned ... | Space: OK)Toggle Overwrite if exists and Update .lnkClick Plan & Check Space to preview the move plan and verify free disk space, then Execute Batch Move to run the batch operationSource Selection (+ Add Source Folder, + Add Source File, Clear Sources)Add folders or individual files to the Source Paths list (one path per line) or clear the listMove Plan & Execution LogDisplays destination, total planned size, available free space, numbered planned operations, and execution log outputSuomeksi (tiivistelmä):
 
-Browse indexed images with search, file-extension filters, paginated loading, Pillow-powered image previews, and file metadata details.
+![13. Bulk Mover](docs%2F13.%20Bulk%20Mover.png)
+Massasiirto-näkymässä valitset siirrettävät kansiot ja tiedostot, määrität kohdekansion ja asetukset (Korvaa jos olemassa, Päivitä .lnk-pikakuvakkeet), tarkistat levytilan ja siirto-ohjelman (Suunnittele ja tarkista tila) ja suoritat siirron (Suorita massasiirto).
 
-### 5. Script Library
-![Script Library](docs/5.%20Script%20library.png)
+14. Security Center / TietoturvakeskusThe Security Center view summarizes your overall security posture, vault lock status, actionable recommendations, and tag coverage across stored secrets.Top Cards & Refresh (Refresh)Security Score: displays the current score and status label (e.g., 45 / 100 · Attention) with a visual progress barKey Vault Status: shows whether the vault is Unlocked or Locked, along with loaded entry and protected folder countsQuick ActionsFast navigation buttons to Open Key Vault, Protected Folders, and Review DuplicatesFindings & RecommendationsHighlights security gaps and actionable warnings (such as entries missing a secret value, missing #backup / #recovery tags, or no protected folders configured)Important Tags CoverageTracks entry counts for key tags such as #critical, #backup, #recovery, #license, #apikey, #certificate, #ssh, and #private_keySuomeksi (tiivistelmä):
 
-Filter and search indexed scripts and code/text files by name, path, or extension, with safe text/binary preview handling and size/path metadata.
+![14. Security Center](docs%2F14.%20Security%20Center.png)
+Tietoturvakeskus-näkymässä näet kokonaistietoturvapisteet, avainholvin tilan ja pikatoiminnot (Avaa avainholvi, Suojatut kansiot, Tarkista kaksoiskappaleet). Lisäksi näkymä listaa havaitut puutteet ja suositukset sekä näyttää tärkeiden tunnisteiden (kuten #backup, #recovery, #apikey, #ssh) kattavuuden.  
 
-### 6. Assets
-![Assets](docs/6.%20Assets.png)
+15. AI Hub / TekoälykeskusThe AI Hub view provides an AI assistant chat interface integrated with Asset Vault (such as Gemini models), complete with quick prompts, vault key integration, and conversation controls.Status Badge & Top Controls (AI Settings, Clear Chat, Open Key Vault)Displays provider/model readiness status at the top (e.g., GEMINI Ready (gemini-flash-lite-latest))Configure AI provider/model settings via AI Settings, reset the conversation with Clear Chat, or jump to Open Key Vault when unlocking API keysQuick PromptsOne-click prompt presets such as Analyze Security Status and Cleanup Suggestions to quickly ask for vault or file organization insightsChat Thread & Message Composer (Send)Shows system/status messages, user prompts, and assistant replies in a scrollable logType a message in the bottom input bar and press Send (or Enter) to chat with the assistant   Suomeksi (tiivistelmä):
 
-Unified browser across all indexed files with category filters (*All*, *Image*, *Script*, *Text*, *Database*, *Other*), search across names, paths, and indexed `.txt`/`.csv`/`.db` content, plus file info and preview actions.
+![15. AL Hub](docs%2F15.%20AL%20Hub.png)
+Tekoälykeskus-näkymässä keskustelet Asset Vaultiin integroidun tekoälyavustajan kanssa. Yläpalkista näet mallin tilan, avaat AI-asetukset, tyhjennät keskustelun (Tyhjennä keskustelu) tai siirryt avainholviin (Avaa avainholvi). Pikakehotteilla (Analysoi tietoturvatila, Siivousehdotukset) saat nopeasti apua tiedostojen ja tietoturvan läpikäyntiin.
 
-### 7. Duplicates
-![Duplicates](docs/7.%20Duplicates.png)
+16. Settings / AsetuksetThe Settings view configures appearance, language, default scan targets, project security toggles, background/automation schedules, backups, and AES vault password management.   General (Theme Mode, Language, Default Scan Folder)Choose the appearance mode (e.g., dark), select interface language (en / fi) and apply it, and set or browse the default scan folder (such as P:/)Save general preferences to data/settings.jsonProject SecurityToggle optional password protection when creating new projectsBackground Runs, Cloud Files & Idle/Night RunsPause automatic background/scheduled runs (manual runs only), skip cloud-only files (OneDrive / Google Drive), and automatically back up vault.db before duplicate scansTrigger idle/night runs or manual backups immediately, and save automation settingsAES Vault Password ManagementSelect a target vault (such as default), refresh/load vault info, and update or set vault passwordsSuomeksi (tiivistelmä):
 
-Scan indexed files for duplicate groups, choose which copy to keep (*Oldest*, *Newest*, *Shortest path*), optionally move kept originals to a configured *Master* folder, and remove duplicate copies (with optional Recycle Bin support).
+![16. Settings 1-2](docs%2F16.%20Settings%201-2.png)
 
-### 8. Cleanup & Tags
-![Cleanup & Tags](docs/8.%20Cleanup%20&%20Tags.png)
+![16. Settings 2-2](docs%2F16.%20Settings%202-2.png)
+Asetukset-näkymässä määrität teematilan, käyttöliittymäkielen ja oletusskannauskansion (data/settings.json), projektien salasanavaatimuksen, tausta-/lepoaikojen ajot ja varmuuskopioinnin sekä AES-holvien salasananhallinnan.
 
-Scan a folder (optionally including subfolders) and filter or quick-select files such as *WhatsApp*, *Screenshot*, and *PDF* items to move them to the Recycle Bin or encrypt/protect them into the Vault.
+16. Settings (Lower Sections) / Asetukset (alaosat)The lower portion of Settings covers AES vault password updates, local profile details, the secondary password vault, and AI provider configuration.   AES Vault Password Action (Change Vault Password)Commits the vault password change after entering current, new, and confirmation passwordsUser Profile & Password VaultToggle Use Windows username to auto-fill the system username or enter a custom Username / Name and Email, then save with Save ProfileUnlock, lock, or change the Master Password for the password vault, add entries (Title, optional User / Email, Password, + Add), inspect entries in the log box, or copy/delete by index (#, Copy Password #, Delete #)AI Hub & Connected ProvidersChoose the Active Provider (gemini, openai, claude, github_models, or ollama), set Default Model and optional Base URL, and store API keys or tokens in Key Vault via API Key / Token + Save Key to Vault (or save AI settings below)Suomeksi (tiivistelmä):
 
-### 9. Protected Folders
-![Protected Folders](docs/9.%20Protected%20folders.png)
+![16. Settings 1-2](docs%2F16.%20Settings%201-2.png)
 
-Maintain a list of protected directories to guard against accidental cleanup or deletion operations without removing folders from disk.
-
-### 10. Encrypted Vault (AES)
-![Encrypted Vault](docs/10.%20Encrypted%20Vault.png)
-
-Create, select, unlock, and lock named AES project vaults; encrypt individual files, folders, or direct paths (with optional removal of originals); and decrypt specific entries, the latest entry, or all items.
-
-### 11. Vault Explorer
-![Vault Explorer](docs/11.%20Vault%20explorer.png)
-
-Master-password-protected vault for sensitive files detected by extension, filename pattern, or text content, or added manually — complete with in-memory preview, file restore, permanent delete, vault reset, and an optional *Auto-Watcher* for the Desktop.
-
-### 12. Key Vault
-![Key Vault](docs/12.%20Key%20Vault.png)
-
-Encrypted credential store (`data/key_vault.enc`) for API keys, passwords, and backup/recovery codes with search, category/tag filtering, show/hide secret toggling, password generation, and automatic clipboard clearing.
-
-### 13. Bulk Mover
-![Bulk Mover](docs/13.%20Bulk%20Mover.png)
-
-Queue multiple source folders or files, verify target destination free space, preview the move plan, and execute batch moves with optional overwrite and `.lnk` shortcut updates plus a detailed execution log.
-
-### 14. Security Center
-![Security Center](docs/14.%20Security%20Center.png)
-
-Displays a local security score and status indicator alongside Key Vault status, actionable findings and recommendations, important security tag coverage, and quick navigation buttons.
-
-### 15. AI Hub
-![AI Hub](docs/15.%20AL%20Hub.png)
-
-Interactive assistant supporting Gemini, OpenAI (GPT), Claude, GitHub Models, and local Ollama, with quick prompts for security posture analysis and library cleanup workflows while keeping secrets inside Key Vault.
-
-### 16. Settings
-![Settings 1](docs/16.%20Settings%201-2.png)
-![Settings 2](docs/16.%20Settings%202-2.png)
-
-Configure appearance mode (`dark` / `light`), UI language (`en` / `fi`) with immediate view rebuilds, default scan folder, project password requirements, background/idle scan and `vault.db` backup settings, AES vault passwords, user profile, password vault actions, and AI provider settings.
-
----
-
-## License
-
-This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for full details.
-
-**Author:** Tommi Jalkanen — Portfolio: [dev.yhet80s.fi](https://dev.yhet80s.fi)
+![16. Settings 2-2](docs%2F16.%20Settings%202-2.png)
+Asetukset-näkymän alaosassa vahvistat AES-holvin salasanan vaihdon, hallitset käyttäjäprofiilia ja erillistä salasanaholvia (pääsalasana, merkintöjen lisäys, kopiointi ja poisto) sekä määrität tekoälypalveluntarjoajan, mallin, osoitteen ja API-avaimen. 
