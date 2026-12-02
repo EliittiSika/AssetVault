@@ -1,0 +1,1 @@
+from core.classifier import classify_file

@@ -1,0 +1,33 @@
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+ENV/
+
+# IDE / editors
+.vs/
+.vscode/*
+!.vscode/extensions.json
+
+# Local databases, caches, backups & encrypted vault data
+*.db
+*.sqlite
+*.sqlite3
+cache/
+data/
+data_backup/
+vault_storage/
+vault_storage_test/
+
+# OS & temporary files
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+
+installer_output/

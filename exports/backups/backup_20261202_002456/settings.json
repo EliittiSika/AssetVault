@@ -1,0 +1,8 @@
+{
+  "appearance_mode": "dark",
+  "default_scan_folder": "P:/",
+  "language": "fi",
+  "ai_provider": "gemini",
+  "ai_model": "gemini-flash-lite-latest",
+  "ai_base_url": "https://models.github.ai/inference](https://models.github.ai/inference"
+}

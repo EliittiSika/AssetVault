@@ -1,0 +1,13 @@
+{
+  "weekly_enabled": false,
+  "weekly_days": 7,
+  "last_weekly_run": "",
+  "active_project_enabled": false,
+  "active_project_path": "",
+  "active_project_interval_min": 5,
+  "last_active_project_run": "",
+  "background_duplicates_enabled": false,
+  "skip_cloud_placeholders": true,
+  "backup_enabled": true,
+  "backup_keep_last": 10
+}
